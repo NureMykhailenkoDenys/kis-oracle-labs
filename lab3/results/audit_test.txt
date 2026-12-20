@@ -1,0 +1,46 @@
+SQL> INSERT INTO Sales VALUES (Sales_seq.NEXTVAL, 1007, 4, SYSDATE, 2);
+
+1 row created.
+
+SQL> UPDATE Sales SET Quantity = Quantity + 1, Check_no = 1008 WHERE Check_no = 1007;
+
+1 row updated.
+
+SQL> UPDATE Sales SET Quantity = 2 WHERE Sales_id IN (1, 2);
+
+2 rows updated.
+
+SQL> DELETE FROM Sales WHERE Check_no = 1008;
+
+1 row deleted.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> COLUMN table_name FORMAT A8
+SQL> COLUMN date_ FORMAT A10
+SQL> SELECT * FROM Audit_PI ORDER BY Command_ID;
+
+COMMAND_ID TABLE_NA DATE_      COMMAND
+---------- -------- ---------- ----------
+         1 SALES    16.12.2026 INSERT
+         2 SALES    16.12.2026 UPDATE
+         3 SALES    16.12.2026 UPDATE
+         4 SALES    16.12.2026 DELETE
+
+4 rows selected.
+
+SQL> COLUMN field_name FORMAT A10
+SQL> COLUMN old_ FORMAT A10
+SQL> COLUMN new_ FORMAT A10
+SQL> SELECT * FROM Audit_Update_PI ORDER BY ID;
+
+        ID COMMAND_ID FIELD_NAME OLD_       NEW_
+---------- ---------- ---------- ---------- ----------
+         1          2 CHECK_NO   1007       1008
+         2          2 QUANTITY   2          3
+         3          3 QUANTITY   3          2
+         4          3 QUANTITY   1          2
+
+4 rows selected.

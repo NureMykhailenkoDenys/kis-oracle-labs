@@ -1,0 +1,36 @@
+SQL> SET SERVEROUTPUT ON
+SQL> -- позиційна нотація
+SQL> EXEC ins_sale(1003, 2, SYSDATE, 5)
+
+PL/SQL procedure successfully completed.
+
+SQL> -- іменна нотація
+SQL> EXEC ins_sale(new_check => 1004, new_good_id => 6, need_quantity => 5)
+
+PL/SQL procedure successfully completed.
+
+SQL> -- нестача товару
+SQL> EXEC ins_sale(new_check => 1005, new_good_id => 5, need_quantity => 20)
+Не вистачає 12 одиниць товару
+
+PL/SQL procedure successfully completed.
+
+SQL> COLUMN name FORMAT A12
+SQL> SELECT Good_id, Name, Quantity FROM Goods WHERE Good_id IN (2, 5, 6);
+
+   GOOD_ID NAME           QUANTITY
+---------- ------------ ----------
+         2 BANANA               75
+         5 CHOCOLATE             8
+         6 CAKE HONEY            0
+
+3 rows selected.
+
+SQL> SELECT * FROM Sales WHERE Sales_id >= 4;
+
+  SALES_ID   CHECK_NO    GOOD_ID DATE_SALE    QUANTITY
+---------- ---------- ---------- ---------- ----------
+         4       1003          2 16.12.2026          5
+         5       1004          6 16.12.2026          5
+
+2 rows selected.

@@ -1,0 +1,25 @@
+SQL> SET SERVEROUTPUT ON
+SQL> COLUMN name FORMAT A12
+SQL> COLUMN description FORMAT A16
+SQL> SELECT Good_id, Name, Price, Description FROM Goods WHERE Dept_id = 1;
+
+   GOOD_ID NAME              PRICE DESCRIPTION
+---------- ------------ ---------- ----------------
+         1 APPLE              12,5
+         2 BANANA               45
+
+2 rows selected.
+
+SQL> EXEC set_price_label(1, 20)
+Оновлено товарів: 2
+
+PL/SQL procedure successfully completed.
+
+SQL> SELECT Good_id, Name, Price, Description FROM Goods WHERE Dept_id = 1;
+
+   GOOD_ID NAME              PRICE DESCRIPTION
+---------- ------------ ---------- ----------------
+         1 APPLE              12,5 Дешевий товар
+         2 BANANA               45 Дорогий товар
+
+2 rows selected.

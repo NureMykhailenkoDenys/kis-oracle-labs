@@ -1,0 +1,47 @@
+SQL> COLUMN name FORMAT A12
+SQL> COLUMN info FORMAT A18
+SQL> COLUMN address FORMAT A22
+SQL> COLUMN information FORMAT A12
+SQL> COLUMN producer FORMAT A14
+SQL> SELECT * FROM Departments;
+
+   DEPT_ID NAME         INFO
+---------- ------------ ------------------
+         1 Fruits
+         2 Vegetables   Fresh vegetables
+         3 Sweets       Confectionery
+
+3 rows selected.
+
+SQL> SELECT * FROM Workers;
+
+WORKERS_ID NAME         ADDRESS                   DEPT_ID INFORMATION
+---------- ------------ ---------------------- ---------- ------------
+         1 Ivanenko O.  Kharkiv, Nauky 14               1 Manager
+         2 Petrenko I.  Kharkiv, Sumska 5               2 Seller
+         3 Kovalenko M. Kharkiv, Poltavska 8            3 Seller
+
+3 rows selected.
+
+SQL> SELECT Good_id, Dept_id, Name, Price, Quantity, Producer FROM Goods;
+
+   GOOD_ID    DEPT_ID NAME              PRICE   QUANTITY PRODUCER
+---------- ---------- ------------ ---------- ---------- --------------
+         1          1 APPLE              12,5        150 Ukrsad
+         2          1 BANANA               45         80 Ecuador Fruit
+         3          2 TOMATO               60         40 Kherson Farm
+         4          2 POTATO               18        200 Volyn Agro
+         5          3 CHOCOLATE            85          8 Roshen
+         6          3 CAKE HONEY          320          5 Kyivkhlib
+
+6 rows selected.
+
+SQL> SELECT * FROM Sales;
+
+  SALES_ID   CHECK_NO    GOOD_ID DATE_SALE    QUANTITY
+---------- ---------- ---------- ---------- ----------
+         1       1001          1 16.12.2026          3
+         2       1001          5 16.12.2026          1
+         3       1002          3 14.12.2026          2
+
+3 rows selected.

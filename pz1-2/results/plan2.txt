@@ -1,0 +1,31 @@
+SQL> CREATE INDEX Name_Dept_idx ON Departments(Name);
+
+Index created.
+
+SQL> EXPLAIN PLAN FOR
+  2  SELECT D.Name, SUM(G.Price * G.Quantity)
+  3    FROM Departments D INNER JOIN Goods G ON D.Dept_id = G.Dept_id
+  4   GROUP BY D.Name;
+
+Explained.
+
+SQL> SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +ROWS +COST'));
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------
+Plan hash value: 3506708750
+
+--------------------------------------------------------------------------
+| Id  | Operation                | Name             | Rows  | Cost (%CPU)|
+--------------------------------------------------------------------------
+|   0 | SELECT STATEMENT         |                  |     5 |     6  (17)|
+|   1 |  HASH GROUP BY           |                  |     5 |     6  (17)|
+|   2 |   HASH JOIN              |                  |     6 |     5   (0)|
+|   3 |    VIEW                  | index$_join$_001 |     5 |     2   (0)|
+|   4 |     HASH JOIN            |                  |       |            |
+|   5 |      INDEX FAST FULL SCAN| NAME_DEPT_IDX    |     5 |     1   (0)|
+|   6 |      INDEX FAST FULL SCAN| SYS_C008619      |     5 |     1   (0)|
+|   7 |    TABLE ACCESS FULL     | GOODS            |     6 |     3   (0)|
+--------------------------------------------------------------------------
+
+14 rows selected.

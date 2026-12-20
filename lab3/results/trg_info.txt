@@ -1,0 +1,15 @@
+SQL> COLUMN trigger_name FORMAT A18
+SQL> COLUMN trigger_type FORMAT A16
+SQL> COLUMN triggering_event FORMAT A26
+SQL> COLUMN table_name FORMAT A6
+SQL> SELECT trigger_name, trigger_type, triggering_event, table_name, status
+  2    FROM user_triggers ORDER BY trigger_name;
+
+TRIGGER_NAME       TRIGGER_TYPE     TRIGGERING_EVENT           TABLE_ STATUS
+------------------ ---------------- -------------------------- ------ --------
+GOODS_COPY_TRG     AFTER EACH ROW   UPDATE OR DELETE           GOODS  ENABLED
+GOODS_WORK         BEFORE STATEMENT INSERT OR UPDATE OR DELETE GOODS  DISABLED
+SALES_AUDIT_ROW    AFTER EACH ROW   UPDATE                     SALES  ENABLED
+SALES_AUDIT_STMT   BEFORE STATEMENT INSERT OR UPDATE OR DELETE SALES  ENABLED
+
+4 rows selected.

@@ -1,0 +1,14 @@
+SQL> COLUMN name FORMAT A12
+SQL> COLUMN color FORMAT A10
+SQL> SELECT Name, JSON_VALUE(Extra_Info, '$.color') AS color FROM Goods;
+
+NAME         COLOR
+------------ ----------
+APPLE        red
+BANANA       yellow
+TOMATO       red
+POTATO       brown
+CHOCOLATE    black
+CAKE HONEY   white
+
+6 rows selected.

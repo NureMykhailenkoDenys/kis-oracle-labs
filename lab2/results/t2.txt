@@ -1,0 +1,16 @@
+SQL> COLUMN result FORMAT A40
+SQL> SELECT shop_pkg.goods_list('Fruits') AS result FROM dual;
+
+RESULT
+----------------------------------------
+APPLE, BANANA
+
+1 row selected.
+
+SQL> SELECT shop_pkg.goods_list('Vegetables') AS result FROM dual;
+
+RESULT
+----------------------------------------
+POTATO, TOMATO
+
+1 row selected.

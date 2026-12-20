@@ -1,0 +1,24 @@
+SQL> COLUMN result FORMAT A40
+SQL> SELECT goods_of_dept('Fruits') AS result FROM dual;
+
+RESULT
+----------------------------------------
+APPLE, BANANA
+
+1 row selected.
+
+SQL> SELECT goods_of_dept('sweets') AS result FROM dual;
+
+RESULT
+----------------------------------------
+CAKE HONEY, CHOCOLATE
+
+1 row selected.
+
+SQL> SELECT goods_of_dept('Dairy') AS result FROM dual;
+
+RESULT
+----------------------------------------
+Товарів не знайдено
+
+1 row selected.

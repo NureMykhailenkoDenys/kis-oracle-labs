@@ -1,0 +1,8 @@
+Trigger created.
+
+
+OBJECT_NAME          OBJECT_TYPE    STATUS
+-------------------- -------------- -------
+GOODS_WORK           TRIGGER        VALID
+
+1 row selected.

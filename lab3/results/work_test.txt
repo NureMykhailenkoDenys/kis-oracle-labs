@@ -1,0 +1,28 @@
+SQL> SELECT TO_CHAR(SYSDATE, 'DD.MM.YYYY HH24:MI DY', 'NLS_DATE_LANGUAGE=ENGLISH') AS now FROM dual;
+
+NOW
+-----------------------------
+16.12.2026 02:48 WED
+
+1 row selected.
+
+SQL> UPDATE Goods SET Quantity = Quantity + 1 WHERE Good_id = 1;
+UPDATE Goods SET Quantity = Quantity + 1 WHERE Good_id = 1
+       *
+ERROR at line 1:
+ORA-20326: May not change quantity of goods during non-working hours
+ORA-06512: at "SCOTT.GOODS_WORK", line 17
+ORA-04088: error during execution of trigger 'SCOTT.GOODS_WORK'
+
+
+SQL> ALTER TRIGGER goods_work DISABLE;
+
+Trigger altered.
+
+SQL> UPDATE Goods SET Quantity = Quantity + 1 WHERE Good_id = 1;
+
+1 row updated.
+
+SQL> ROLLBACK;
+
+Rollback complete.

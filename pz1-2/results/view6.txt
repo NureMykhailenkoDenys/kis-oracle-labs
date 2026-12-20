@@ -1,0 +1,32 @@
+SQL> CREATE OR REPLACE VIEW Dept_No_Sales_Hour AS
+  2  SELECT D.Dept_id, D.Name, TO_CHAR(SYSDATE, 'HH24:MI') AS Check_time
+  3    FROM Departments D
+  4   WHERE NOT EXISTS (
+  5         SELECT 1 FROM Sales S JOIN Goods G ON S.Good_id = G.Good_id
+  6          WHERE G.Dept_id = D.Dept_id
+  7            AND S.Date_sale > SYSDATE - 1/24);
+
+View created.
+
+SQL> COLUMN name FORMAT A12
+SQL> COLUMN check_time FORMAT A10
+SQL> SELECT S.Sales_id, G.Dept_id, TO_CHAR(S.Date_sale, 'DD.MM.YYYY HH24:MI') AS sale_time
+  2    FROM Sales S JOIN Goods G ON S.Good_id = G.Good_id ORDER BY S.Sales_id;
+
+  SALES_ID    DEPT_ID SALE_TIME
+---------- ---------- ----------------
+         1          1 16.12.2026 02:48
+         2          3 16.12.2026 02:48
+         3          2 14.12.2026 02:48
+
+3 rows selected.
+
+SQL> SELECT * FROM Dept_No_Sales_Hour;
+
+   DEPT_ID NAME         CHECK_TIME
+---------- ------------ ----------
+         2 Vegetables   02:48
+         4 Drinks       02:48
+         5 Dairy        02:48
+
+3 rows selected.

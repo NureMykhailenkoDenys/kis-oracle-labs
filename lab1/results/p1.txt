@@ -1,0 +1,27 @@
+SQL> CREATE SEQUENCE dept_seq START WITH 6;
+
+Sequence created.
+
+SQL> CREATE OR REPLACE PROCEDURE insert_dept (
+  2    new_name VARCHAR2,
+  3    new_info VARCHAR2 DEFAULT 'New department') AS
+  4  BEGIN
+  5    INSERT INTO Departments VALUES (dept_seq.NEXTVAL, new_name, new_info);
+  6  END insert_dept;
+  7  /
+
+Procedure created.
+
+SQL> EXEC insert_dept('Bakery')
+
+PL/SQL procedure successfully completed.
+
+SQL> COLUMN name FORMAT A12
+SQL> COLUMN info FORMAT A18
+SQL> SELECT * FROM Departments WHERE Dept_id >= 6;
+
+   DEPT_ID NAME         INFO
+---------- ------------ ------------------
+         6 Bakery       New department
+
+1 row selected.

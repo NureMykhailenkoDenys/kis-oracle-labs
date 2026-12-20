@@ -1,0 +1,26 @@
+SQL> CREATE OR REPLACE FUNCTION LESS_THAN_AVG RETURN INTEGER AS
+  2    ROW_COUNT INTEGER;
+  3  BEGIN
+  4    SELECT COUNT(*) INTO ROW_COUNT FROM Goods
+  5     WHERE Price < (SELECT AVG(Price) FROM Goods);
+  6    RETURN ROW_COUNT;
+  7  END LESS_THAN_AVG;
+  8  /
+
+Function created.
+
+SQL> SELECT AVG(Price) FROM Goods;
+
+AVG(PRICE)
+----------
+90,0833333
+
+1 row selected.
+
+SQL> SELECT LESS_THAN_AVG FROM dual;
+
+LESS_THAN_AVG
+-------------
+            5
+
+1 row selected.

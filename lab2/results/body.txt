@@ -1,0 +1,9 @@
+Package body created.
+
+
+OBJECT_NAME          OBJECT_TYPE    STATUS
+-------------------- -------------- -------
+SHOP_PKG             PACKAGE        VALID
+SHOP_PKG             PACKAGE BODY   VALID
+
+2 rows selected.

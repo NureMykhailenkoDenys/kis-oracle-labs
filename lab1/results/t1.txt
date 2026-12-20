@@ -1,0 +1,8 @@
+Procedure created.
+
+
+OBJECT_NAME          OBJECT_TYPE    STATUS
+-------------------- -------------- -------
+SET_PRICE_LABEL      PROCEDURE      VALID
+
+1 row selected.

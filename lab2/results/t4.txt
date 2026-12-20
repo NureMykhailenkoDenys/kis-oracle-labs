@@ -1,0 +1,84 @@
+SQL> SET SERVEROUTPUT ON
+SQL> COLUMN name FORMAT A12
+SQL> SELECT Good_id, Name, Price, Quantity FROM Goods WHERE Good_id IN (3, 4, 5) ORDER BY Good_id;
+
+   GOOD_ID NAME              PRICE   QUANTITY
+---------- ------------ ---------- ----------
+         3 TOMATO               60         40
+         4 POTATO               18        200
+         5 CHOCOLATE          76,5          8
+
+3 rows selected.
+
+SQL> EXEC shop_pkg.change_price(3, 70)
+BEGIN shop_pkg.change_price(3, 70); END;
+
+*
+ERROR at line 1:
+ORA-20101: Негативна ціна ORA-06512: at
+"SCOTT.SHOP_PKG", line 86
+ORA-06512: at line 1
+
+
+SQL> EXEC shop_pkg.change_price(3, -10)
+BEGIN shop_pkg.change_price(3, -10); END;
+
+*
+ERROR at line 1:
+ORA-20103: Подорожчання ORA-06512:
+at "SCOTT.SHOP_PKG", line 88
+ORA-06512: at line 1
+
+
+SQL> EXEC shop_pkg.change_price(3, 40)
+BEGIN shop_pkg.change_price(3, 40); END;
+
+*
+ERROR at line 1:
+ORA-20102: Зниження ціни більше, ніж на 50% ORA-06512: at
+"SCOTT.SHOP_PKG", line 90
+ORA-06512: at line 1
+
+
+SQL> EXEC shop_pkg.change_price(5, 5)
+BEGIN shop_pkg.change_price(5, 5); END;
+
+*
+ERROR at line 1:
+ORA-20104: Знижка не потрібна ORA-06512: at
+"SCOTT.SHOP_PKG", line 92
+ORA-06512: at line 1
+
+
+SQL> EXEC shop_pkg.change_price(4, 7)
+BEGIN shop_pkg.change_price(4, 7); END;
+
+*
+ERROR at line 1:
+ORA-20105: Збільшити знижку на 10% ORA-06512: at
+"SCOTT.SHOP_PKG", line 94
+ORA-06512: at line 1
+
+
+SQL> EXEC shop_pkg.change_price(99, 1)
+BEGIN shop_pkg.change_price(99, 1); END;
+
+*
+ERROR at line 1:
+ORA-20100: Товар з id=99 не знайдено ORA-06512: at
+"SCOTT.SHOP_PKG", line 102
+ORA-06512: at line 1
+
+
+SQL> EXEC shop_pkg.change_price(3, 6)
+Ціну змінено: 60 -> 54
+
+PL/SQL procedure successfully completed.
+
+SQL> SELECT Good_id, Name, Price, Quantity FROM Goods WHERE Good_id = 3;
+
+   GOOD_ID NAME              PRICE   QUANTITY
+---------- ------------ ---------- ----------
+         3 TOMATO               54         40
+
+1 row selected.

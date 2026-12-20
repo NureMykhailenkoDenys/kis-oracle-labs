@@ -1,0 +1,35 @@
+SQL> CREATE SEQUENCE SEQ_DEPT START WITH 4 INCREMENT BY 1;
+
+Sequence created.
+
+SQL> INSERT INTO Departments VALUES (SEQ_DEPT.NEXTVAL, 'Drinks', 'Juice and water');
+
+1 row created.
+
+SQL> INSERT INTO Departments VALUES (SEQ_DEPT.NEXTVAL, 'Dairy', NULL);
+
+1 row created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT SEQ_DEPT.CURRVAL FROM dual;
+
+   CURRVAL
+----------
+         5
+
+1 row selected.
+
+SQL> SELECT * FROM Departments;
+
+   DEPT_ID NAME         INFO
+---------- ------------ ------------------
+         1 Fruits
+         2 Vegetables   Fresh vegetables
+         3 Sweets       Confectionery
+         4 Drinks       Juice and water
+         5 Dairy
+
+5 rows selected.

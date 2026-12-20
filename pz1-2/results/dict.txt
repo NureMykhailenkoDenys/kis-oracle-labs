@@ -1,0 +1,41 @@
+SQL> COLUMN table_name FORMAT A12
+SQL> COLUMN tablespace_name FORMAT A10
+SQL> SELECT table_name, tablespace_name, pct_free, initial_extent, next_extent, max_extents
+  2    FROM user_tables ORDER BY table_name;
+
+TABLE_NAME   TABLESPACE   PCT_FREE INITIAL_EXTENT NEXT_EXTENT MAX_EXTENTS
+------------ ---------- ---------- -------------- ----------- -----------
+DEPARTMENTS  USERS              10          16384       16384  2147483645
+GOODS        USERS              20          32768       32768  2147483645
+SALES        USERS               5          65536       65536  2147483645
+WORKERS      USERS              10          16384       16384  2147483645
+
+4 rows selected.
+
+SQL> COLUMN segment_name FORMAT A14
+SQL> SELECT segment_name, segment_type, bytes, extents FROM user_segments
+  2   WHERE segment_type = 'TABLE' ORDER BY segment_name;
+
+SEGMENT_NAME   SEGMENT_TYPE            BYTES    EXTENTS
+-------------- ------------------ ---------- ----------
+DEPARTMENTS    TABLE                   65536          1
+GOODS          TABLE                   65536          1
+SALES          TABLE                   65536          1
+WORKERS        TABLE                   65536          1
+
+4 rows selected.
+
+SQL> COLUMN name FORMAT A20
+SQL> SELECT name, value FROM v$sga;
+
+NAME                      VALUE
+-------------------- ----------
+Fixed Size              5209768
+Variable Size         436207616
+Database Buffers     1157627904
+Redo Buffers            4530176
+
+4 rows selected.
+
+SQL> SHOW AUTOCOMMIT
+autocommit OFF

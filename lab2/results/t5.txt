@@ -1,0 +1,30 @@
+SQL> SET SERVEROUTPUT ON
+SQL> DECLARE
+  2    v_cnt INTEGER;
+  3  BEGIN
+  4    v_cnt := shop_pkg.count_goods(50);
+  5    DBMS_OUTPUT.PUT_LINE('Товарів дешевше 50: ' || v_cnt);
+  6    shop_pkg.ins_sale(1006, 1, 10);
+  7    DBMS_OUTPUT.PUT_LINE('Продаж зафіксовано');
+  8    shop_pkg.change_price(1, 100);
+  9  EXCEPTION
+ 10    WHEN OTHERS THEN
+ 11      DBMS_OUTPUT.PUT_LINE('Перехоплено помилку ' || SQLCODE || ': ' || SQLERRM);
+ 12  END;
+ 13  /
+Товарів дешевше 50: 3
+Продаж зафіксовано
+Перехоплено помилку -20101: ORA-20101: Негативна ціна
+
+PL/SQL procedure successfully completed.
+
+SQL> COLUMN object_name FORMAT A12
+SQL> COLUMN object_type FORMAT A14
+SQL> SELECT object_name, object_type, status FROM user_objects WHERE object_name = 'SHOP_PKG';
+
+OBJECT_NAME  OBJECT_TYPE    STATUS
+------------ -------------- -------
+SHOP_PKG     PACKAGE        VALID
+SHOP_PKG     PACKAGE BODY   VALID
+
+2 rows selected.

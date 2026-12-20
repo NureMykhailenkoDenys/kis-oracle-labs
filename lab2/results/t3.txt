@@ -1,0 +1,16 @@
+SQL> SET SERVEROUTPUT ON
+SQL> EXEC shop_pkg.discount_producer('Roshen', 10)
+CHOCOLATE: 85 -> 76,5
+Знижено ціну товарів: 1
+
+PL/SQL procedure successfully completed.
+
+SQL> COLUMN name FORMAT A12
+SQL> COLUMN producer FORMAT A10
+SQL> SELECT Good_id, Name, Producer, Price FROM Goods WHERE Producer = 'Roshen';
+
+   GOOD_ID NAME         PRODUCER        PRICE
+---------- ------------ ---------- ----------
+         5 CHOCOLATE    Roshen           76,5
+
+1 row selected.

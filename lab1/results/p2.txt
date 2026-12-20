@@ -1,0 +1,12 @@
+Sequence created.
+
+
+Procedure created.
+
+
+OBJECT_NAME          OBJECT_TYPE    STATUS
+-------------------- -------------- -------
+INS_SALE             PROCEDURE      VALID
+SALES_SEQ            SEQUENCE       VALID
+
+2 rows selected.

@@ -1,0 +1,35 @@
+SQL> CREATE SYNONYM Gds FOR Goods;
+
+Synonym created.
+
+SQL> SELECT Good_id, Name, Price FROM Gds WHERE Price > 50;
+
+   GOOD_ID NAME                      PRICE
+---------- -------------------- ----------
+         3 TOMATO                       60
+         5 CHOCOLATE                    85
+         6 CAKE HONEY                  320
+
+3 rows selected.
+
+SQL> GRANT SELECT ON Goods TO stud2;
+
+Grant succeeded.
+
+SQL> COLUMN grantee FORMAT A8
+SQL> COLUMN privilege FORMAT A10
+SQL> SELECT grantee, table_name, privilege FROM user_tab_privs_made WHERE table_name = 'GOODS';
+
+GRANTEE  TABLE_NAME   PRIVILEGE
+-------- ------------ ----------
+STUD2    GOODS        SELECT
+
+1 row selected.
+
+SQL> DROP SYNONYM Gds;
+
+Synonym dropped.
+
+SQL> SELECT synonym_name FROM user_synonyms;
+
+no rows selected

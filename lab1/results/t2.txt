@@ -1,0 +1,8 @@
+Function created.
+
+
+OBJECT_NAME          OBJECT_TYPE    STATUS
+-------------------- -------------- -------
+GOODS_OF_DEPT        FUNCTION       VALID
+
+1 row selected.

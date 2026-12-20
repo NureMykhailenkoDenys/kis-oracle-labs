@@ -1,0 +1,30 @@
+SQL> EXEC DBMS_STATS.GATHER_SCHEMA_STATS(USER)
+
+PL/SQL procedure successfully completed.
+
+SQL> EXPLAIN PLAN FOR
+  2  SELECT D.Name, SUM(G.Price * G.Quantity)
+  3    FROM Departments D INNER JOIN Goods G ON D.Dept_id = G.Dept_id
+  4   GROUP BY D.Name;
+
+Explained.
+
+SQL> SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +ROWS +COST'));
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------
+Plan hash value: 688492744
+
+--------------------------------------------------------------------------
+| Id  | Operation                     | Name        | Rows  | Cost (%CPU)|
+--------------------------------------------------------------------------
+|   0 | SELECT STATEMENT              |             |     5 |     7  (29)|
+|   1 |  HASH GROUP BY                |             |     5 |     7  (29)|
+|   2 |   MERGE JOIN                  |             |     6 |     6  (17)|
+|   3 |    TABLE ACCESS BY INDEX ROWID| DEPARTMENTS |     5 |     2   (0)|
+|   4 |     INDEX FULL SCAN           | SYS_C008619 |     5 |     1   (0)|
+|   5 |    SORT JOIN                  |             |     6 |     4  (25)|
+|   6 |     TABLE ACCESS FULL         | GOODS       |     6 |     3   (0)|
+--------------------------------------------------------------------------
+
+13 rows selected.

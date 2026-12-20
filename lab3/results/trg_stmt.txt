@@ -1,0 +1,8 @@
+Trigger created.
+
+
+OBJECT_NAME          OBJECT_TYPE    STATUS
+-------------------- -------------- -------
+SALES_AUDIT_STMT     TRIGGER        VALID
+
+1 row selected.

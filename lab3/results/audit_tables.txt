@@ -1,0 +1,20 @@
+Table created.
+
+
+Sequence created.
+
+
+Table created.
+
+
+Sequence created.
+
+
+OBJECT_NAME          OBJECT_TYPE    STATUS
+-------------------- -------------- -------
+PI1_SEQ              SEQUENCE       VALID
+PI2_SEQ              SEQUENCE       VALID
+AUDIT_PI             TABLE          VALID
+AUDIT_UPDATE_PI      TABLE          VALID
+
+4 rows selected.

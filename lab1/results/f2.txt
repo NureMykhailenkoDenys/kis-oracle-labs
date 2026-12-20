@@ -1,0 +1,27 @@
+SQL> CREATE OR REPLACE FUNCTION count_goods (new_price IN Goods.Price%TYPE)
+  2  RETURN INTEGER
+  3  IS
+  4    temp_count INTEGER;
+  5  BEGIN
+  6    SELECT COUNT(*) INTO temp_count FROM Goods WHERE Price < new_price;
+  7    RETURN temp_count;
+  8  END count_goods;
+  9  /
+
+Function created.
+
+SQL> SELECT count_goods(50) FROM dual;
+
+COUNT_GOODS(50)
+---------------
+              3
+
+1 row selected.
+
+SQL> SELECT count_goods(100) FROM dual;
+
+COUNT_GOODS(100)
+----------------
+               5
+
+1 row selected.

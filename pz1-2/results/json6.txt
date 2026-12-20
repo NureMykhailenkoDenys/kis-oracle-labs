@@ -1,0 +1,26 @@
+SQL> COLUMN extra FORMAT A70
+SQL> SELECT Good_id, JSON_SERIALIZE(Extra_Info) AS extra FROM Goods WHERE Good_id = 5;
+
+   GOOD_ID EXTRA
+---------- ----------------------------------------------------------------------
+         5 {"color":"black","weight":"0.1 kg","tags":["popular","eco"]}
+
+1 row selected.
+
+SQL> UPDATE Goods
+  2     SET Extra_Info = JSON_TRANSFORM(Extra_Info, SET '$.color' = 'blue')
+  3   WHERE Good_id = 5;
+
+1 row updated.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT Good_id, JSON_SERIALIZE(Extra_Info) AS extra FROM Goods WHERE Good_id = 5;
+
+   GOOD_ID EXTRA
+---------- ----------------------------------------------------------------------
+         5 {"color":"blue","weight":"0.1 kg","tags":["popular","eco"]}
+
+1 row selected.
